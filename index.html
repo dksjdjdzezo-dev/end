@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Ivana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffb3c1;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        /* Music Button */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            cursor: pointer;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Envelope Design */
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-icon {
+            font-size: 100px;
+            color: var(--primary-pink);
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        button:hover {
+            background-color: #ff758f;
+            transform: scale(1.1);
+        }
+
+        /* Love Letters (Dates) */
+        .letters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .letter-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .letter-card.opened {
+            border-color: var(--primary-pink);
+            background: #fff5f7;
+        }
+
+        .letter-content {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-style: italic;
+            border-left: 5px solid var(--primary-pink);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--primary-pink); font-size: 3rem; }
+        .date-label { font-weight: bold; color: #555; display: block; margin-bottom: 5px; }
+
+        /* No Button Jump */
+        #no-btn { position: relative; }
+
+        .slovak-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.dropbox.com/scl/fi/1vduypvfw1nu0euo1wc1q/videoplayback.1769888624807.publer.com.mp4?rlkey=75v2xyk4h1k0jwitfzldvms28&st=w3gedgtb&raw=1" type="audio/mp4">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+    <div class="container">
+        
+        <div id="screen1" class="screen active">
+            <h1>To: Ivana</h1>
+            <div class="envelope-wrapper" onclick="nextScreen(2); playMusic();">
+                <div class="envelope-icon">✉️</div>
+                <p>Click to open letter from Zaid</p>
+            </div>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h1>Hi, Iva...</h1>
+            <p>I have something to ask you.</p>
+            <button onclick="nextScreen(3)">Hey</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <h1>Do you love me? ❤️</h1>
+            <button onclick="nextScreen(4)">Yes, I do!</button>
+            <button id="no-btn" onmouseover="moveNoButton()">No</button>
+        </div>
+
+        <div id="screen4" class="screen">
+            <h1>Special Days</h1>
+            <p style="font-size: 0.9rem; color: #888;">Note: Please open them in order</p>
+            <div class="letters-grid">
+                <div class="letter-card" onclick="openLetter(1)">
+                    <span class="date-label">Feb 11</span>
+                    Promise Day
+                </div>
+                <div class="letter-card" onclick="openLetter(2)">
+                    <span class="date-label">Feb 12</span>
+                    Hug Day
+                </div>
+                <div class="letter-card" onclick="openLetter(3)">
+                    <span class="date-label">Feb 13</span>
+                    Kiss Day
+                </div>
+                <div class="letter-card" onclick="openLetter(4)">
+                    <span class="date-label">Feb 14</span>
+                    Valentine's Day
+                </div>
+            </div>
+
+            <div id="letter-display" class="letter-content"></div>
+            <button id="final-trigger" style="display: none; margin-top: 30px;" onclick="nextScreen(5)">Last Thing...</button>
+        </div>
+
+        <div id="screen5" class="screen">
+            <h1>Moja drahá Ivana</h1>
+            <div class="slovak-text">
+                Iva, chcem ti povedať, že si pre mňa všetkým. 
+                Sľubujem, že ťa budem navždy milovať a chrániť. 
+                Moje srdce patrí len tebe.
+
+                Milujem ťa viac než čokoľvek na svete. ❤️
+                <br><br>
+                <span style="font-size: 0.8rem; color: #777;">I love you more than anything</span><br>
+                <span style="font-size: 0.8rem; color: #777;">أحبك أكثر من أي شيء</span>
+            </div>
+            <p style="margin-top: 30px; font-family: 'Dancing Script'; font-size: 1.5rem;">Yours, Zaid</p>
+        </div>
+
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        let lettersOpened = [false, false, false, false];
+
+        const letterTexts = {
+            1: "<b>Promise Day:</b> My love, I promise to always be by your side. You are my today and all of my tomorrows. I promise you'll never walk alone as long as I breathe.",
+            2: "<b>Hug Day:</b> I wish I could wrap my arms around you right now. A hug from you makes all my worries disappear. Sending you the warmest hug from my heart to yours.",
+            3: "<b>Kiss Day:</b> Sending you a thousand kisses! 💋 I miss the way you feel, and I can't wait to kiss you and tell you how much I love you. Muah!",
+            4: "<b>Valentine's Day:</b> Happy Valentine's Day, my queen. <br><i>'In your eyes, I find my home,<br>In your heart, I'm never alone.'</i><br>You are my greatest blessing, Ivana."
+        };
+
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+        }
+
+        function playMusic() {
+            music.play().catch(e => console.log("Music needs interaction"));
+        }
+
+        function toggleMusic() {
+            if (music.paused) music.play();
+            else music.pause();
+        }
+
+        function moveNoButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function openLetter(num) {
+            const display = document.getElementById('letter-display');
+            display.style.display = 'block';
+            display.innerHTML = letterTexts[num];
+            
+            lettersOpened[num-1] = true;
+            document.querySelectorAll('.letter-card')[num-1].classList.add('opened');
+
+            if (lettersOpened.every(val => val === true)) {
+                document.getElementById('final-trigger').style.display = 'inline-block';
+            }
+        }
+    </script>
+</body>
+</html>
